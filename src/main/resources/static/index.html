@@ -12,6 +12,8 @@
 <body>
 
     <header>
+        <nav><a href="/marketplace.html">Chợ dịch vụ</a></nav>
+        <nav id="accountBar"><a href="/login">Đăng nhập</a> <a href="/register">Tạo tài khoản</a></nav>
         <h1>My Portfolio</h1>
         <p>Danh sách các dự án của tôi</p>
     </header>
@@ -19,8 +21,20 @@
 
     <main>
 
+        <section class="profile-form" id="profileSection" hidden>
+            <h2>Hồ sơ cá nhân</h2>
+            <label for="profileDisplayName">Tên hiển thị</label>
+            <input id="profileDisplayName" type="text" maxlength="100" required>
+            <label for="profileBio">Giới thiệu</label>
+            <textarea id="profileBio" maxlength="2000" rows="4"></textarea>
+            <label for="profileCountry">Quốc gia</label>
+            <input id="profileCountry" type="text" maxlength="80">
+            <label for="profileTimezone">Múi giờ</label>
+            <input id="profileTimezone" type="text" maxlength="80" placeholder="Ví dụ: Asia/Ho_Chi_Minh">
+            <button type="button" onclick="saveProfile()">Lưu hồ sơ</button>
+        </section>
         <!-- KHU VỰC THÊM / SỬA -->
-        <section class="project-form">
+        <section class="project-form" id="projectFormSection" hidden>
 
             <h2 id="formTitle">Thêm Project</h2>
 
@@ -76,9 +90,10 @@
         </section>
 
     </main>
-
-
     <script src="script.js"></script>
+
+
+    <script src="account.js"></script>
 
 </body>
 </html>

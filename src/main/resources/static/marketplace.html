@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chợ dịch vụ | My Portfolio</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+    <nav><a href="/">Portfolio</a></nav>
+    <nav id="accountBar"><a href="/">Trang chủ</a> <a href="/login">Đăng nhập</a> <a href="/register">Tạo tài khoản</a></nav>
+    <h1>Chợ dịch vụ</h1>
+    <p>Tìm dịch vụ phù hợp hoặc đăng dịch vụ của bạn.</p>
+</header>
+<main>
+    <section class="marketplace-toolbar">
+        <label for="categoryFilter">Danh mục</label>
+        <select id="categoryFilter" onchange="loadMarketplace()"><option value="">Tất cả danh mục</option></select>
+    </section>
+    <section class="service-form" id="serviceForm" hidden>
+        <h2 id="serviceFormTitle">Đăng dịch vụ</h2>
+        <input id="serviceId" type="hidden">
+        <label for="serviceTitle">Tên dịch vụ</label>
+        <input id="serviceTitle" maxlength="180" required>
+        <label for="serviceCategory">Danh mục</label>
+        <select id="serviceCategory" required></select>
+        <label for="serviceDescription">Mô tả</label>
+        <textarea id="serviceDescription" maxlength="5000" rows="5" required></textarea>
+        <label for="serviceDelivery">Thời gian giao mặc định (ngày)</label>
+        <input id="serviceDelivery" type="number" min="1" value="3" required>
+        <h3>Gói dịch vụ (bản đầu hỗ trợ một gói)</h3>
+        <label for="packageName">Tên gói</label>
+        <input id="packageName" maxlength="80" value="Cơ bản" required>
+        <label for="packageDescription">Mô tả gói</label>
+        <textarea id="packageDescription" maxlength="2000" rows="2"></textarea>
+        <label for="packagePrice">Giá (VND)</label>
+        <input id="packagePrice" type="number" min="1" step="1000" required>
+        <label for="packageDelivery">Thời gian giao gói (ngày)</label>
+        <input id="packageDelivery" type="number" min="1" value="3" required>
+        <label for="packageRevisions">Số lần chỉnh sửa</label>
+        <input id="packageRevisions" type="number" min="0" value="1" required>
+        <button type="button" onclick="saveService()">Lưu dịch vụ</button>
+        <button type="button" onclick="resetServiceForm()">Hủy</button>
+    </section>
+    <section id="myServicesSection" hidden>
+        <h2>Dịch vụ của tôi</h2>
+        <div id="myServices" class="service-grid"></div>
+    </section>
+    <section>
+        <h2>Dịch vụ đang mở</h2>
+        <div id="serviceList" class="service-grid"></div>
+        <p id="emptyServices" hidden>Chưa có dịch vụ phù hợp.</p>
+    </section>
+</main>
+<script src="/account.js"></script>
+<script src="/marketplace.js"></script>
+</body>
+</html>

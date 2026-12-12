@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đăng nhập | My Portfolio</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="auth-card">
+    <h1>Đăng nhập</h1>
+    <p th:if="${param.registered}" class="notice">Tạo tài khoản thành công. Hãy đăng nhập.</p>
+    <p th:if="${param.error}" class="error">Email hoặc mật khẩu chưa đúng, hoặc tài khoản đã bị khóa.</p>
+    <p th:if="${param.logout}" class="notice">Bạn đã đăng xuất.</p>
+    <form th:action="@{/login}" method="post">
+        <label for="username">Email</label>
+        <input id="username" name="username" type="email" required autocomplete="username">
+        <label for="password">Mật khẩu</label>
+        <input id="password" name="password" type="password" required autocomplete="current-password">
+        <button type="submit">Đăng nhập</button>
+    </form>
+    <p>Chưa có tài khoản? <a href="/register">Đăng ký</a></p>
+    <p><a href="/">Quay lại trang chủ</a></p>
+</main>
+</body>
+</html>

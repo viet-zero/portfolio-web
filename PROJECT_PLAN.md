@@ -145,8 +145,9 @@ Luồng gửi tệp: thành viên chọn tệp → máy chủ kiểm tra quyền
 - Phân quyền người dùng; bảo vệ dữ liệu cá nhân.
 
 ### Giai đoạn 2 — marketplace cơ bản
-- Danh mục, tìm kiếm, trang dịch vụ, gói dịch vụ.
-- Tạo đơn và trạng thái đơn; thanh toán mô phỏng.
+- [x] Danh mục, lọc theo danh mục, trang dịch vụ công khai và gói giá cơ bản.
+- [x] Người bán đăng, sửa và ẩn dịch vụ; thao tác giới hạn theo chủ sở hữu.
+- [ ] Tạo đơn và theo dõi trạng thái; thanh toán mô phỏng.
 - Hồ sơ người bán và lịch sử mua/bán.
 
 ### Giai đoạn 3 — nhắn tin và file
@@ -160,4 +161,4 @@ Luồng gửi tệp: thành viên chọn tệp → máy chủ kiểm tra quyền
 
 ## 7. Ghi chú khi chuyển từ mã hiện tại
 
-Mã hiện tại mới có entity `Project` và API CRUD cho portfolio; các lớp `User`, `Skill`, `Certificate`, `Award` đang là khung trống. Tài liệu này mở rộng mục tiêu đồ án thành marketplace nhiều tài khoản. Cần cập nhật entity, repository, service, controller, xác thực/phân quyền và cấu hình database theo từng giai đoạn. Không nên tạo tất cả bảng rồi coi như chức năng đã hoạt động.
+Mã hiện tại có entity `Project` và API CRUD cho portfolio. Nền tảng tài khoản hiện có entity `User`, đăng ký qua trang/API, đăng nhập theo phiên Spring Security, BCrypt, endpoint xem tài khoản hiện tại và bảo vệ sửa/xóa project theo chủ sở hữu; cần cập nhật database theo `database/portfolio_db.sql` trước khi chạy. Hồ sơ cá nhân đã có API xem/sửa riêng và trang công khai gồm giới thiệu cùng các project của người dùng. Marketplace bước đầu đã có danh mục, lọc danh mục, trang dịch vụ, gói giá và quản lý dịch vụ của người bán. Hồ sơ người bán chuyên biệt, đặt hàng, thanh toán, nhắn tin và tải tệp vẫn chưa được triển khai. Các entity `Skill`, `Certificate`, `Award` còn là khung trống. Tài liệu này là mục tiêu theo giai đoạn, không có nghĩa mọi chức năng đã hoạt động.
