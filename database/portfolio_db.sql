@@ -119,6 +119,81 @@ INSERT IGNORE INTO categories (name, slug, description, is_active) VALUES
   ('Thiết kế', 'thiet-ke', 'Thiết kế giao diện, đồ họa và thương hiệu', TRUE),
   ('Viết & Dịch thuật', 'viet-dich-thuat', 'Nội dung, biên tập và dịch thuật', TRUE),
   ('Marketing số', 'marketing-so', 'SEO, quảng cáo và mạng xã hội', TRUE);
+CREATE TABLE IF NOT EXISTS orders (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  order_number VARCHAR(40) NOT NULL,
+  buyer_user_id BIGINT NOT NULL,
+  seller_user_id BIGINT NOT NULL,
+  status VARCHAR(30) NOT NULL DEFAULT 'PENDING',
+  total_amount DECIMAL(12,2) NOT NULL,
+  currency CHAR(3) NOT NULL DEFAULT 'VND',
+  buyer_requirements TEXT NOT NULL,
+  ordered_at DATETIME NOT NULL,
+  due_at DATETIME NOT NULL,
+  completed_at DATETIME NULL,
+  created_at DATETIME NOT NULL,
+  updated_at DATETIME NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_orders_order_number (order_number),
+  KEY idx_orders_buyer_created (buyer_user_id, created_at),
+  KEY idx_orders_seller_created (seller_user_id, created_at),
+  CONSTRAINT fk_orders_buyer FOREIGN KEY (buyer_user_id)
+    REFERENCES users (id),
+  CONSTRAINT fk_orders_seller FOREIGN KEY (seller_user_id)
+    REFERENCES users (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS order_items (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  order_id BIGINT NOT NULL,
+  service_id BIGINT NULL,
+  package_id BIGINT NULL,
+  service_title_snapshot VARCHAR(180) NOT NULL,
+  package_name_snapshot VARCHAR(80) NOT NULL,
+  quantity INT NOT NULL DEFAULT 1,
+  unit_price DECIMAL(12,2) NOT NULL,
+  delivery_days_snapshot INT NOT NULL,
+  revision_limit_snapshot INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  KEY idx_order_items_order (order_id),
+  CONSTRAINT fk_order_items_order FOREIGN KEY (order_id)
+    REFERENCES orders (id) ON DELETE CASCADE,
+  CONSTRAINT fk_order_items_service FOREIGN KEY (service_id)
+    REFERENCES services (id) ON DELETE SET NULL,
+  CONSTRAINT fk_order_items_package FOREIGN KEY (package_id)
+    REFERENCES service_packages (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS order_events (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  order_id BIGINT NOT NULL,
+  actor_user_id BIGINT NULL,
+  from_status VARCHAR(30) NULL,
+  to_status VARCHAR(30) NOT NULL,
+  note VARCHAR(1000) NULL,
+  created_at DATETIME NOT NULL,
+  PRIMARY KEY (id),
+  KEY idx_order_events_order_created (order_id, created_at),
+  CONSTRAINT fk_order_events_order FOREIGN KEY (order_id)
+    REFERENCES orders (id) ON DELETE CASCADE,
+  CONSTRAINT fk_order_events_actor FOREIGN KEY (actor_user_id)
+    REFERENCES users (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS order_deliveries (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  order_id BIGINT NOT NULL,
+  seller_user_id BIGINT NOT NULL,
+  message TEXT NOT NULL,
+  delivery_number INT NOT NULL,
+  created_at DATETIME NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_order_delivery_number (order_id, delivery_number),
+  CONSTRAINT fk_order_deliveries_order FOREIGN KEY (order_id)
+    REFERENCES orders (id) ON DELETE CASCADE,
+  CONSTRAINT fk_order_deliveries_seller FOREIGN KEY (seller_user_id)
+    REFERENCES users (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE TABLE IF NOT EXISTS skills (
   id BIGINT NOT NULL AUTO_INCREMENT,
   user_id BIGINT NOT NULL,

@@ -29,7 +29,7 @@ async function loadServiceDetail() {
             <p>${safeText(item.description)}</p>
             <p class="package-price">${detailCurrency.format(item.price)}</p>
             <p>Giao trong ${item.deliveryDays} ngày · ${item.revisionLimit} lần chỉnh sửa</p>
-            <span>Đặt hàng và nhắn tin sẽ được bổ sung ở giai đoạn tiếp theo.</span>
+            <a class="button-link" href="/orders.html?serviceId=${service.id}&amp;packageId=${item.id}">Đặt gói này</a>
         </article>`).join("");
     document.getElementById("serviceDetail").hidden = false;
 }

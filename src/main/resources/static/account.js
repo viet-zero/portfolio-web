@@ -15,7 +15,7 @@ async function initializeAccount() {
     const form = document.getElementById("projectFormSection");
     const profileSection = document.getElementById("profileSection");
     if (currentAccount) {
-        if (bar) bar.innerHTML = `<a href="/marketplace.html">Chợ dịch vụ</a> <span>Xin chào, ${escapeHtml(currentAccount.fullName)}</span> <a href="/profile.html?id=${currentAccount.id}" target="_blank">Hồ sơ công khai</a> <button type="button" onclick="logout()">Đăng xuất</button>`;
+        if (bar) bar.innerHTML = `<a href="/marketplace.html">Chợ dịch vụ</a> <a href="/orders.html">Đơn hàng</a> <span>Xin chào, ${escapeHtml(currentAccount.fullName)}</span> <a href="/profile.html?id=${currentAccount.id}" target="_blank">Hồ sơ công khai</a> <button type="button" onclick="logout()">Đăng xuất</button>`;
         if (form) form.hidden = false;
         if (profileSection) {
             profileSection.hidden = false;

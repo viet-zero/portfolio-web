@@ -94,3 +94,11 @@ button {
 .service-card-footer { display: flex; justify-content: space-between; gap: 12px; margin: 16px 0; font-weight: 600; }
 .package-price { font-size: 1.4rem; font-weight: 700; }
 @media (max-width: 600px) { .marketplace-toolbar { align-items: stretch; flex-direction: column; } }
+
+.order-form, .order-card { margin: 20px 0; padding: 20px; border: 1px solid #ddd; border-radius: 10px; background: #fff; }
+.order-form textarea { display: block; box-sizing: border-box; width: 100%; padding: 10px; margin: 8px 0 12px; border: 1px solid #ccc; border-radius: 6px; }
+.order-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.order-status { padding: 5px 10px; border-radius: 999px; background: #eee8ff; color: #533b91; }
+.order-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.order-actions .secondary { background: #666; }
+.button-link { display: inline-block; padding: 8px 12px; border-radius: 6px; background: #5b45a5; color: white; text-decoration: none; }

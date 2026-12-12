@@ -33,7 +33,7 @@ public class PasswordConfig {
                 .requestMatchers("/", "/index.html", "/style.css", "/script.js", "/login", "/register", "/api/auth/register", "/api/auth/csrf").permitAll()
                 .requestMatchers("/api/services/mine").authenticated()
                 .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/projects", "/api/projects/**", "/api/categories", "/api/services", "/api/services/*").permitAll()
-                .requestMatchers("/api/services/**").authenticated()
+                .requestMatchers("/api/services/**", "/api/orders", "/api/orders/**").authenticated()
                 .requestMatchers("/api/auth/me", "/api/profiles/me", "/api/projects/**").authenticated()
                 .requestMatchers("/api/profiles/**").permitAll()
                 .anyRequest().permitAll()

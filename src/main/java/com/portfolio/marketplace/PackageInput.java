@@ -2,6 +2,7 @@ package com.portfolio.marketplace;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.NotBlank;
@@ -13,7 +14,7 @@ public class PackageInput {
     private String name;
     @Size(max = 2000)
     private String description;
-    @NotNull @DecimalMin(value = "0.01")
+    @NotNull @DecimalMin(value = "0.01") @Digits(integer = 10, fraction = 2)
     private BigDecimal price;
     @Min(1) private int deliveryDays;
     @Min(0) private int revisionLimit;
