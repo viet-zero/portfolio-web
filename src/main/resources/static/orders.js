@@ -76,6 +76,7 @@ function renderOrder(order) {
         actions += `<button onclick="orderAction(${order.id}, 'complete')">Xác nhận hoàn tất</button>`;
         actions += `<button class="secondary" onclick="orderAction(${order.id}, 'revision')">Yêu cầu sửa</button>`;
     }
+    actions += `<a class="button-link" href="/messages.html?orderId=${order.id}">Mở hội thoại</a>`;
     const history = order.events.map(event => `<li>${orderText(orderLabels[event.toStatus] || event.toStatus)} · ${new Date(event.createdAt).toLocaleString("vi-VN")}${event.note ? ` — ${orderText(event.note)}` : ""}</li>`).join("");
     const deliveries = order.deliveries.map(delivery => `<p><strong>Bản giao ${delivery.deliveryNumber}:</strong> ${orderText(delivery.message)}</p>`).join("");
     return `<article class="order-card">

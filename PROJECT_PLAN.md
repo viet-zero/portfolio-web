@@ -152,9 +152,10 @@ Luồng gửi tệp: thành viên chọn tệp → máy chủ kiểm tra quyền
 - Hồ sơ người bán và lịch sử mua/bán.
 
 ### Giai đoạn 3 — nhắn tin và file
-- Hội thoại theo người dùng/đơn hàng, danh sách thành viên, trạng thái đã đọc.
-- Tin nhắn văn bản và tệp đính kèm; kiểm soát quyền truy cập tệp.
-- Tệp giao hàng, yêu cầu chỉnh sửa và hoàn tất đơn.
+- [x] Hội thoại gắn đơn, hai thành viên mua/bán và cập nhật mốc đã đọc khi mở.
+- [x] Tin nhắn văn bản và tệp đính kèm riêng tư; chỉ người trong đơn mới đọc/tải được.
+- [x] Giao hàng bằng ghi chú, yêu cầu chỉnh sửa và xác nhận hoàn tất.
+- [ ] Đính kèm tệp trực tiếp vào bản giao hàng.
 
 ### Giai đoạn 4 — chất lượng và quản trị
 - Đánh giá, thông báo, báo cáo vi phạm, giao diện quản trị.
@@ -162,4 +163,4 @@ Luồng gửi tệp: thành viên chọn tệp → máy chủ kiểm tra quyền
 
 ## 7. Ghi chú khi chuyển từ mã hiện tại
 
-Mã hiện tại có entity `Project` và API CRUD cho portfolio. Nền tảng tài khoản hiện có entity `User`, đăng ký qua trang/API, đăng nhập theo phiên Spring Security, BCrypt, endpoint xem tài khoản hiện tại và bảo vệ sửa/xóa project theo chủ sở hữu; cần cập nhật database theo `database/portfolio_db.sql` trước khi chạy. Hồ sơ cá nhân đã có API xem/sửa riêng và trang công khai gồm giới thiệu cùng các project của người dùng. Marketplace bước đầu đã có danh mục, lọc danh mục, trang dịch vụ, gói giá và quản lý dịch vụ của người bán. Marketplace hiện có luồng đặt đơn, trạng thái và giao hàng dạng ghi chú. Thanh toán, nhắn tin, đính kèm tệp và đánh giá chưa được triển khai. Các entity `Skill`, `Certificate`, `Award` còn là khung trống. Tài liệu này là mục tiêu theo giai đoạn, không có nghĩa mọi chức năng đã hoạt động.
+Mã hiện tại có entity `Project` và API CRUD cho portfolio. Nền tảng tài khoản hiện có entity `User`, đăng ký qua trang/API, đăng nhập theo phiên Spring Security, BCrypt, endpoint xem tài khoản hiện tại và bảo vệ sửa/xóa project theo chủ sở hữu; cần cập nhật database theo `database/portfolio_db.sql` trước khi chạy. Hồ sơ cá nhân đã có API xem/sửa riêng và trang công khai gồm giới thiệu cùng các project của người dùng. Marketplace bước đầu đã có danh mục, lọc danh mục, trang dịch vụ, gói giá và quản lý dịch vụ của người bán. Marketplace hiện có luồng đặt đơn, trạng thái và giao hàng dạng ghi chú. Nhắn tin và gửi tệp trong hội thoại đơn hàng đã có. Thanh toán, tệp đính kèm bản giao hàng, đánh giá và thông báo chưa được triển khai. Các entity `Skill`, `Certificate`, `Award` còn là khung trống. Tài liệu này là mục tiêu theo giai đoạn, không có nghĩa mọi chức năng đã hoạt động.

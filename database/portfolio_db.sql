@@ -194,6 +194,72 @@ CREATE TABLE IF NOT EXISTS order_deliveries (
   CONSTRAINT fk_order_deliveries_seller FOREIGN KEY (seller_user_id)
     REFERENCES users (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS conversations (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  order_id BIGINT NOT NULL,
+  created_at DATETIME NOT NULL,
+  updated_at DATETIME NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_conversations_order (order_id),
+  CONSTRAINT fk_conversations_order FOREIGN KEY (order_id)
+    REFERENCES orders (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS conversation_participants (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  conversation_id BIGINT NOT NULL,
+  user_id BIGINT NOT NULL,
+  joined_at DATETIME NOT NULL,
+  last_read_at DATETIME NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_conversation_participant (conversation_id, user_id),
+  CONSTRAINT fk_conversation_participants_conversation FOREIGN KEY (conversation_id)
+    REFERENCES conversations (id) ON DELETE CASCADE,
+  CONSTRAINT fk_conversation_participants_user FOREIGN KEY (user_id)
+    REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS messages (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  conversation_id BIGINT NOT NULL,
+  sender_user_id BIGINT NOT NULL,
+  body TEXT NULL,
+  message_type VARCHAR(20) NOT NULL DEFAULT 'TEXT',
+  created_at DATETIME NOT NULL,
+  PRIMARY KEY (id),
+  KEY idx_messages_conversation_created (conversation_id, created_at),
+  CONSTRAINT fk_messages_conversation FOREIGN KEY (conversation_id)
+    REFERENCES conversations (id) ON DELETE CASCADE,
+  CONSTRAINT fk_messages_sender FOREIGN KEY (sender_user_id)
+    REFERENCES users (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS files (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  owner_user_id BIGINT NOT NULL,
+  storage_key VARCHAR(80) NOT NULL,
+  original_name VARCHAR(180) NOT NULL,
+  mime_type VARCHAR(120) NOT NULL,
+  size_bytes BIGINT NOT NULL,
+  visibility VARCHAR(20) NOT NULL DEFAULT 'PRIVATE',
+  created_at DATETIME NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_files_storage_key (storage_key),
+  CONSTRAINT fk_files_owner FOREIGN KEY (owner_user_id)
+    REFERENCES users (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS message_attachments (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  message_id BIGINT NOT NULL,
+  file_id BIGINT NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_message_attachment (message_id, file_id),
+  CONSTRAINT fk_message_attachments_message FOREIGN KEY (message_id)
+    REFERENCES messages (id) ON DELETE CASCADE,
+  CONSTRAINT fk_message_attachments_file FOREIGN KEY (file_id)
+    REFERENCES files (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE TABLE IF NOT EXISTS skills (
   id BIGINT NOT NULL AUTO_INCREMENT,
   user_id BIGINT NOT NULL,

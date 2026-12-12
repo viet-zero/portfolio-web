@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tin nhắn đơn hàng | My Portfolio</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+    <nav><a href="/orders.html">← Quay lại đơn hàng</a> <a href="/marketplace.html">Chợ dịch vụ</a></nav>
+    <nav id="accountBar"><a href="/login">Đăng nhập</a></nav>
+    <h1>Trao đổi về đơn hàng</h1>
+    <p>Chỉ khách và người bán của đơn này có thể xem nội dung và tải tệp.</p>
+</header>
+<main>
+    <p id="messageStatus" role="status"></p>
+    <section id="conversationMessages" class="conversation-messages"></section>
+    <p id="noMessages" hidden>Chưa có tin nhắn trong đơn này.</p>
+    <form id="messageForm" class="message-form">
+        <label for="messageBody">Tin nhắn</label>
+        <textarea id="messageBody" rows="3" maxlength="5000" placeholder="Trao đổi yêu cầu, tiến độ hoặc phản hồi..."></textarea>
+        <label for="messageFile">Tệp đính kèm (PDF, TXT, PNG, JPG, ZIP; tối đa 10 MB)</label>
+        <input id="messageFile" type="file" accept=".pdf,.txt,.png,.jpg,.jpeg,.zip">
+        <button type="submit">Gửi</button>
+    </form>
+</main>
+<script src="/account.js"></script>
+<script src="/messages.js"></script>
+</body>
+</html>
