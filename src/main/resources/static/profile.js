@@ -33,6 +33,13 @@ async function showPublicProfile() {
     document.getElementById("profileMeta").textContent = [profile.country, profile.timezone].filter(Boolean).join(" · ");
     document.getElementById("bio").textContent = profile.bio || "Chưa có phần giới thiệu.";
 
+    const reviewsResponse = await fetch(`/api/profiles/${userId}/reviews`);
+    if (reviewsResponse.ok) {
+        const reviewData = await reviewsResponse.json();
+        document.getElementById("reviewSummary").textContent = `${reviewData.averageRating.toFixed(1)} / 5 · ${reviewData.reviewCount} đánh giá`;
+        document.getElementById("profileReviews").innerHTML = reviewData.reviews.map(review => `<article class="review-card"><strong>${escapeProfileHtml(review.reviewerName)}</strong><span>${"★".repeat(review.rating)}${"☆".repeat(5-review.rating)}</span><p>${escapeProfileHtml(review.comment)}</p><small>${new Date(review.createdAt).toLocaleDateString("vi-VN")}</small></article>`).join("");
+    }
+
     const projectsResponse = await fetch("/api/projects");
     if (!projectsResponse.ok) return;
     const projects = await projectsResponse.json();

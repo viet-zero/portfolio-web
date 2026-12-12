@@ -158,9 +158,10 @@ Luồng gửi tệp: thành viên chọn tệp → máy chủ kiểm tra quyền
 - [ ] Đính kèm tệp trực tiếp vào bản giao hàng.
 
 ### Giai đoạn 4 — chất lượng và quản trị
-- Đánh giá, thông báo, báo cáo vi phạm, giao diện quản trị.
+- [x] Đánh giá người bán sau khi đơn hoàn tất; hiển thị điểm trung bình trên hồ sơ công khai.
+- [ ] Thông báo, báo cáo vi phạm và giao diện quản trị.
 - Nhật ký hoạt động, kiểm thử phân quyền, sao lưu và triển khai.
 
 ## 7. Ghi chú khi chuyển từ mã hiện tại
 
-Mã hiện tại có entity `Project` và API CRUD cho portfolio. Nền tảng tài khoản hiện có entity `User`, đăng ký qua trang/API, đăng nhập theo phiên Spring Security, BCrypt, endpoint xem tài khoản hiện tại và bảo vệ sửa/xóa project theo chủ sở hữu; cần cập nhật database theo `database/portfolio_db.sql` trước khi chạy. Hồ sơ cá nhân đã có API xem/sửa riêng và trang công khai gồm giới thiệu cùng các project của người dùng. Marketplace bước đầu đã có danh mục, lọc danh mục, trang dịch vụ, gói giá và quản lý dịch vụ của người bán. Marketplace hiện có luồng đặt đơn, trạng thái và giao hàng dạng ghi chú. Nhắn tin và gửi tệp trong hội thoại đơn hàng đã có. Thanh toán, tệp đính kèm bản giao hàng, đánh giá và thông báo chưa được triển khai. Các entity `Skill`, `Certificate`, `Award` còn là khung trống. Tài liệu này là mục tiêu theo giai đoạn, không có nghĩa mọi chức năng đã hoạt động.
+Mã hiện tại có entity `Project` và API CRUD cho portfolio. Nền tảng tài khoản hiện có entity `User`, đăng ký qua trang/API, đăng nhập theo phiên Spring Security, BCrypt, endpoint xem tài khoản hiện tại và bảo vệ sửa/xóa project theo chủ sở hữu; cần cập nhật database theo `database/portfolio_db.sql` trước khi chạy. Hồ sơ cá nhân đã có API xem/sửa riêng và trang công khai gồm giới thiệu cùng các project của người dùng. Marketplace bước đầu đã có danh mục, lọc danh mục, trang dịch vụ, gói giá và quản lý dịch vụ của người bán. Marketplace hiện có luồng đặt đơn, trạng thái và giao hàng dạng ghi chú. Nhắn tin và gửi tệp trong hội thoại đơn hàng đã có. Thanh toán, tệp đính kèm bản giao hàng và thông báo chưa được triển khai. Các entity `Skill`, `Certificate`, `Award` còn là khung trống. Tài liệu này là mục tiêu theo giai đoạn, không có nghĩa mọi chức năng đã hoạt động.

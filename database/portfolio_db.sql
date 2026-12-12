@@ -194,6 +194,26 @@ CREATE TABLE IF NOT EXISTS order_deliveries (
   CONSTRAINT fk_order_deliveries_seller FOREIGN KEY (seller_user_id)
     REFERENCES users (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS reviews (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  order_id BIGINT NOT NULL,
+  reviewer_user_id BIGINT NOT NULL,
+  reviewed_user_id BIGINT NOT NULL,
+  rating TINYINT NOT NULL,
+  comment TEXT NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'VISIBLE',
+  created_at DATETIME NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_reviews_order (order_id),
+  KEY idx_reviews_reviewed_created (reviewed_user_id, created_at),
+  CONSTRAINT fk_reviews_order FOREIGN KEY (order_id)
+    REFERENCES orders (id) ON DELETE CASCADE,
+  CONSTRAINT fk_reviews_reviewer FOREIGN KEY (reviewer_user_id)
+    REFERENCES users (id),
+  CONSTRAINT fk_reviews_reviewed_user FOREIGN KEY (reviewed_user_id)
+    REFERENCES users (id),
+  CONSTRAINT chk_reviews_rating CHECK (rating BETWEEN 1 AND 5)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE TABLE IF NOT EXISTS conversations (
   id BIGINT NOT NULL AUTO_INCREMENT,
   order_id BIGINT NOT NULL,

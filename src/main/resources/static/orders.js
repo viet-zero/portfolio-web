@@ -1,5 +1,6 @@
 const orderMoney = new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND", maximumFractionDigits: 0 });
 let pendingPurchase = null;
+let reviewedOrders = new Set();
 const orderLabels = { PENDING: "Chờ người bán nhận", ACCEPTED: "Đã nhận đơn", IN_PROGRESS: "Đang thực hiện", DELIVERED: "Đã giao", REVISION_REQUESTED: "Đang yêu cầu sửa", COMPLETED: "Hoàn tất", CANCELLED: "Đã hủy" };
 function orderText(value) { const el = document.createElement("span"); el.textContent = value ?? ""; return el.innerHTML; }
 
@@ -55,6 +56,11 @@ async function loadOrders() {
     const response = await fetch("/api/orders/mine");
     if (!response.ok) return;
     const orders = await response.json();
+    reviewedOrders = new Set();
+    await Promise.all(orders.filter(order => order.status === "COMPLETED" && order.buyerId === currentAccount.id).map(async order => {
+        const reviewResponse = await fetch(`/api/orders/${order.id}/reviews/mine`);
+        if (reviewResponse.status === 200 && await reviewResponse.json()) reviewedOrders.add(order.id);
+    }));
     const list = document.getElementById("orderList");
     document.getElementById("noOrders").hidden = orders.length !== 0;
     list.innerHTML = orders.map(order => renderOrder(order)).join("");
@@ -77,6 +83,10 @@ function renderOrder(order) {
         actions += `<button class="secondary" onclick="orderAction(${order.id}, 'revision')">Yêu cầu sửa</button>`;
     }
     actions += `<a class="button-link" href="/messages.html?orderId=${order.id}">Mở hội thoại</a>`;
+    if (isBuyer && order.status === "COMPLETED") {
+        if (reviewedOrders.has(order.id)) actions += `<span>Đã gửi đánh giá</span>`;
+        else actions += `<div class="review-form"><label for="review-rating-${order.id}">Đánh giá người bán</label><select id="review-rating-${order.id}"><option value="5">5 sao</option><option value="4">4 sao</option><option value="3">3 sao</option><option value="2">2 sao</option><option value="1">1 sao</option></select><textarea id="review-comment-${order.id}" rows="2" maxlength="2000" placeholder="Chia sẻ trải nghiệm của bạn"></textarea><button onclick="submitReview(${order.id})">Gửi đánh giá</button></div>`;
+    }
     const history = order.events.map(event => `<li>${orderText(orderLabels[event.toStatus] || event.toStatus)} · ${new Date(event.createdAt).toLocaleString("vi-VN")}${event.note ? ` — ${orderText(event.note)}` : ""}</li>`).join("");
     const deliveries = order.deliveries.map(delivery => `<p><strong>Bản giao ${delivery.deliveryNumber}:</strong> ${orderText(delivery.message)}</p>`).join("");
     return `<article class="order-card">
@@ -108,3 +118,19 @@ async function orderAction(id, action) {
 }
 
 initOrders();
+
+async function submitReview(orderId) {
+    const rating = Number(document.getElementById(`review-rating-${orderId}`).value);
+    const comment = document.getElementById(`review-comment-${orderId}`).value.trim();
+    if (!comment) { document.getElementById("orderMessage").textContent = "Hãy viết nhận xét trước khi gửi."; return; }
+    const response = await fetch(`/api/orders/${orderId}/reviews`, {
+        method: "POST", headers: { "Content-Type": "application/json", "X-CSRF-TOKEN": csrfToken },
+        body: JSON.stringify({ rating, comment })
+    });
+    if (!response.ok) {
+        document.getElementById("orderMessage").textContent = response.status === 409 ? "Đơn chưa đủ điều kiện hoặc đã được đánh giá." : "Gửi đánh giá thất bại.";
+        return;
+    }
+    document.getElementById("orderMessage").textContent = "Cảm ơn bạn đã đánh giá người bán.";
+    await loadOrders();
+}
